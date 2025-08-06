@@ -11,9 +11,9 @@ if (typeof console === 'undefined') {
   };
 }
 
-// =========================================
+
 // 2. Imports
-// =========================================
+
 import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
@@ -30,9 +30,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import PushNotification from 'react-native-push-notification';
 import styles from './components/styles';
 
-// =========================================
 // 3. Type Definitions & Constants
-// =========================================
+
 type Task = {
   text: string;
   done: boolean;
@@ -42,13 +41,13 @@ type Task = {
 
 const STORAGE_KEY = 'TASKS';
 
-// =========================================
+
 // 4. Main Component
-// =========================================
+
 const MyApp = () => {
-  // ------------------------
+
   // State Management
-  // ------------------------
+  
   const [tasks, setTasks] = useState<Task[]>([]);
   const [dueDate, setDueDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -56,9 +55,9 @@ const MyApp = () => {
   const [newTaskText, setNewTaskText] = useState('');
   const scrollViewRef = useRef<ScrollView>(null);
 
-  // =========================================
+  
   // 5. Data Initialization
-  // =========================================
+ 
   useEffect(() => {
     const loadTasks = async () => {
       try {
@@ -82,9 +81,9 @@ const MyApp = () => {
     return () => clearInterval(interval);
   }, [tasks]);
 
-  // =========================================
+
   // 6. Utility Functions
-  // =========================================
+
 
   // Save tasks to storage
   const saveTasks = async (taskList: Task[]) => {
@@ -127,9 +126,8 @@ const MyApp = () => {
     }
   };
 
-  // =========================================
-  // 7. Task Management Functions
-  // =========================================
+   // 7. Task Management Functions
+
 
   const handleAddTask = () => {
     if (!newTaskText.trim()) return;
@@ -178,9 +176,9 @@ const MyApp = () => {
     saveTasks(remaining);
   };
 
-  // =========================================
+ 
   // 8. Render (UI Output)
-  // =========================================
+ 
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
